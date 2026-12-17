@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proactive AI in the bank</title>
+<meta name="claude:search" content="An interactive demo of a proactive AI assistant working inside a chat-and-collaboration client at a fictional bank. Viewers step through scripted scenarios for technology, front office, operations and control staff, with approval cards, a task list and an agent trace showing what the assistant read and which guardrails applied. It looks like a team chat app in the style of Microsoft Teams, with a write-up on use cases and value.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true">K</span><span>Kestrel Bank <em>fictional demo</em></span></div>
+    <label class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><input id="search" placeholder="Search" aria-label="Search (demo)"></label>
+    <div class="me"><span class="presence-dot" aria-hidden="true"></span><span class="avatar" id="meAvatar">LO</span></div>
+  </header>
+
+  <nav class="rail" aria-label="Apps">
+    <button data-view="activity" aria-label="Activity"><svg viewBox="0 0 24 24"><path d="M6 10a6 6 0 1112 0v4l2 3H4l2-3z"/><path d="M10 20a2 2 0 004 0"/></svg><span>Activity</span><b class="badge" id="activityBadge" hidden>0</b></button>
+    <button data-view="chat" class="on" aria-label="Chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Chat</span></button>
+    <button data-view="teams" aria-label="Teams"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1 6 4"/></svg><span>Teams</span></button>
+    <button data-view="calendar" aria-label="Calendar"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Calendar</span></button>
+    <button data-view="beacon" aria-label="Beacon app"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span>Beacon</span></button>
+  </nav>
+
+  <aside class="list" id="list" aria-label="Chats and activity"></aside>
+
+  <main class="main" id="main">
+    <div class="chathead">
+      <span class="avatar bot" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg></span>
+      <div class="who"><strong>Beacon</strong><small>Proactive assistant · works in the background</small></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="chat" class="on">Chat</button>
+        <button role="tab" data-tab="tasks">Tasks <b id="taskCount"></b></button>
+        <button role="tab" data-tab="why">Why proactive?</button>
+      </div>
+      <button class="tracebtn" id="traceBtn" aria-pressed="true">Agent trace</button>
+    </div>
+
+    <section class="pane" id="chatPane">
+      <div class="feed" id="feed" aria-live="polite"></div>
+      <form class="compose" id="compose">
+        <div class="chips" id="chips"></div>
+        <div class="box"><input id="msg" placeholder="Type a message" aria-label="Message Beacon" autocomplete="off"><button aria-label="Send"><svg viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></div>
+      </form>
+    </section>
+
+    <section class="pane tasks" id="tasksPane" hidden></section>
+
+    <section class="pane why" id="whyPane" hidden>
+      <article class="doc">
+        <h1>A proactive assistant inside the bank: what it's for</h1>
+        <p class="lead">Chat assistants wait for a question. A proactive assistant watches the systems a person depends on, notices what needs them, and brings the work to the point where one decision finishes it. In a bank, the value is in catching things earlier and closing loops, while every consequential step stays with a human.</p>
+
+        <h2>What changes compared with a chat assistant</h2>
+        <ul class="cols">
+          <li><b>It starts on its own.</b> A schedule (the morning brief), an event (an alert, a meeting in an hour) or a deadline (a cut-off, a review date) starts the work, not a prompt.</li>
+          <li><b>It looks across systems.</b> Change records, monitoring, CRM, KYC, matching, IAM: read-only, with the person's own entitlements.</li>
+          <li><b>It hands over work that's ready.</b> A draft merge request, an amendment for checking, an email in your drafts: one decision from done.</li>
+          <li><b>It follows through.</b> Tasks stay open until they're done, and it comes back at the right time ("at 16:00, if Financial Crime hasn't picked it up").</li>
+          <li><b>It learns how each person works.</b> What they care about, what to leave out, and when to stay quiet.</li>
+        </ul>
+
+        <h2>The products this demo is modelled on (checked December 2026)</h2>
+        <ul>
+          <li><b>OpenAI dots:</b> always-on agents on their own cloud computer. Background "proactive research" is read-only on connected apps; custom rules can allow, require approval for, or block actions. Reachable in ChatGPT, Slack and Teams, and offered on Business and Enterprise plans.</li>
+          <li><b>Meta Muse:</b> a consumer-first personal agent in its own app, WhatsApp and the web, which anticipates needs from habits and asks for approval on some actions. Meta announced an enterprise platform, but details are thin.</li>
+          <li><b>Claude Duet:</b> a morning brief, check-ins through the day, a task list, and work in its own cloud environment. It asks before sending, paying, signing or deleting. Launched in October 2026 as a research preview for individuals.</li>
+        </ul>
+        <p class="note">None of the three has published a bank deployment that we could find. The bank scenarios here are our own design.</p>
+
+        <h2>Where it adds the most value in a bank</h2>
+        <div class="scroll">
+        <table class="stack">
+          <thead><tr><th>Who</th><th>What starts it</th><th>What the assistant prepares</th><th>What stays human</th></tr></thead>
+          <tbody>
+            <tr><td>Engineering and IT</td><td>Canary errors, a vulnerable dependency, a change missing evidence</td><td>Cause with evidence, rollback request, draft fix, incident timeline, review draft</td><td>Approving production actions (four-eyes), merging code</td></tr>
+            <tr><td>Front office</td><td>A client meeting in an hour, notes saved afterwards</td><td>Brief, talking points, follow-up drafts, suitability pre-check</td><td>Advice, anything sent to a client</td></tr>
+            <tr><td>Operations</td><td>Unmatched trades before a cut-off, unusual instructions</td><td>Breaks grouped by cause, amendments as maker, fraud signals</td><td>Checking amendments, any change to payment details</td></tr>
+            <tr><td>Managers and control</td><td>Recertification opens, a mover or leaver</td><td>Pre-reviewed entitlements, removal requests, evidence pack</td><td>The attestation itself</td></tr>
+            <tr><td>Risk and compliance</td><td>A new regulatory circular</td><td>Mapping to policies and controls, gap list, review meetings</td><td>Interpretation and sign-off</td></tr>
+            <tr><td>Everyone</td><td>Start of the day</td><td>A short brief across mail, calendar and tickets</td><td>What to work on</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h2>The value, in plain terms</h2>
+        <ul class="cols">
+          <li><b>Earlier detection.</b> Problems surface below the paging threshold and before a cut-off or deadline, not after.</li>
+          <li><b>Less hunting across systems.</b> The context is gathered before the person opens the item.</li>
+          <li><b>Fewer missed deadlines.</b> KYC refreshes, recertifications, change evidence and settlement cut-offs are tracked to done.</li>
+          <li><b>Better control evidence.</b> Every read, suggestion and human decision lands in an audit trail by default.</li>
+          <li><b>Attention on decisions.</b> Managers see the 2 risky items out of 38, not all 38.</li>
+        </ul>
+
+        <h2>Guardrails a bank would need</h2>
+        <ol>
+          <li>Background scanning is read-only, with the user's own entitlements and information barriers.</li>
+          <li>Actions go through existing workflows (pipeline, IAM, matching), never around them.</li>
+          <li>Four-eyes and maker-checker stay intact: the assistant can be the maker, never the checker.</li>
+          <li>Nothing goes to clients or outside the bank from the assistant. People send external messages.</li>
+          <li>Hard blocks on payment details, settlement instructions, attestations and sign-offs.</li>
+          <li>Classification and DLP apply to everything it drafts.</li>
+          <li>A complete, tamper-evident audit trail, and agent messages kept under the usual communications records rules.</li>
+          <li>A notification budget, so it raises only what changes what someone does next.</li>
+          <li>Model risk management, data residency and a kill switch, like any other model in production.</li>
+        </ol>
+
+        <h2>A sensible rollout</h2>
+        <div class="steps">
+          <div><b>1. Read-only briefs</b><span>Morning briefs and alerts for engineering teams. Low risk, quick feedback.</span></div>
+          <div><b>2. Drafts</b><span>Merge requests, incident timelines, emails and amendments, all waiting for a human.</span></div>
+          <div><b>3. Approved actions</b><span>Rollbacks and access removals through existing workflows, with two humans approving.</span></div>
+        </div>
+        <p class="note">Everything in this demo is fictional: the bank, the people, the systems and the numbers.</p>
+      </article>
+    </section>
+  </main>
+
+  <aside class="trace" id="trace" aria-label="Agent trace"></aside>
+
+  <div class="presenter" id="presenter">
+    <label class="sr" for="scenarioSel">Scenario</label>
+    <select id="scenarioSel"></select>
+    <span class="stepinfo" id="stepInfo">Step 1 of 5</span>
+    <button id="prevBtn" aria-label="Previous step">‹ Back</button>
+    <button id="nextBtn" class="primary">Next ›</button>
+    <button id="resetBtn">Restart</button>
+    <button id="introBtn">Scenarios</button>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</div>
+
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div class="introcard">
+    <p class="kicker">Interactive demo</p>
+    <h1 id="introTitle">A proactive AI assistant at work in a bank</h1>
+    <p>Beacon watches the systems each person depends on, tells them what needs them, and prepares the work so one decision finishes it. Pick a scenario, then use <b>Next</b> or the buttons on each card.</p>
+    <div class="picks" id="picks"></div>
+    <p class="introfoot"><button class="link" id="whyLink">Read why proactive AI matters in a bank</button> · Fictional bank, people and data · Not affiliated with any product.</p>
+  </div>
+</div>
+
+<script src="scenarios.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
